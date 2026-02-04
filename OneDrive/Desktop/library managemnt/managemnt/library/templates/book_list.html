@@ -1,0 +1,51 @@
+<h1>Library Books</h1>
+
+<h2>All Books</h2>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Available Copies</th>
+        <th>Action</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.available_copies }}</td>
+        <td>
+            {% if book.available_copies > 0 %}
+                <a href="{% url 'issue_book' book.id %}">Issue</a>
+            {% else %}
+                Not Available
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Your Borrowed Books</h2>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Fine</th>
+        <th>Action</th>
+    </tr>
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.book.title }}</td>
+        <td>{{ t.issue_date|date:"d-m-Y" }}</td>
+        <td>{% if t.return_date %}{{ t.return_date|date:"d-m-Y" }}{% else %}Not Returned{% endif %}</td>
+        <td>{{ t.fine }}</td>
+        <td>
+            {% if not t.return_date %}
+                <a href="{% url 'return_book' t.id %}">Return</a>
+            {% else %}
+                Returned
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
